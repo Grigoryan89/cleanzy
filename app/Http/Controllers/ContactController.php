@@ -1,75 +1,24 @@
 <?php
-
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreContactRequest;
-use App\Models\Contact;
+use App\Models\ContactMessage;
+use App\Rules\ArmenianPhone;
+use App\Support\Phone;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
-class ContactController extends Controller
-{
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        dd('hr');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-
-        $validatedData = $request->validate([
-            'cont_name'  => 'required',
-            'cont_email'  => 'required',
-            'cont_phone' => 'required|digits_between:9,11|numeric',
-            'cont_message'  => 'required',
-        ]);
-
-         Contact::create( $validatedData);
-        return back()->with('success', __('app.success_message_contact'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Contact $contact)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Contact $contact)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Contact $contact)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Contact $contact)
-    {
-        //
-    }
+class ContactController extends Controller {
+  public function store(Request $r) {
+    if ($r->filled('website')) return back(); // honeypot
+    $d = $r->validate([
+      'lang' => 'required|in:hy,ru,en', 'name' => 'required|string|max:100',
+      'phone' => ['required', new ArmenianPhone], 'email' => 'nullable|email|max:150', 'message' => 'required|string|max:2000',
+    ]);
+    $m = ContactMessage::create(['phone' => Phone::format(Phone::norm($d['phone']))] + $d);
+    try {
+      Mail::raw("Նոր հաղորդագրություն #{$m->id}\n{$m->name} {$m->phone} {$m->email}\n\n{$m->message}",
+        fn ($x) => $x->to(config('cleanzy.notify_email'))->subject("Cleanzy: հաղորդագրություն #{$m->id}"));
+    } catch (\Throwable $e) { report($e); }
+    return redirect(url(trim(config('site.locales')[$d['lang']] . '/contact', '/')))->with('sent', true);
+  }
 }

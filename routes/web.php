@@ -1,58 +1,44 @@
 <?php
-
-
-use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\Laser\LaserController;
-use App\Http\Controllers\Admin\Milling\MillingController;
-use App\Http\Controllers\Admin\Printing\PrintingController;
-use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Portfolio\PortfolioLaserController;
-use App\Http\Controllers\Portfolio\PortfolioMillingController;
-use App\Http\Controllers\Portfolio\PortfolioPrintController;
-use App\Http\Controllers\ServiceController;
+use App\Http\Middleware\AdminAuth;
+use App\Http\Middleware\TrackVisit;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
-Route::get('lang/change', [HomeController::class, 'change'])->name('changeLang');
-
-
-Route::get('/', [HomeController::class, 'index']);
-Route::get('/about', [HomeController::class, 'about']);
-Route::get('/portfolio', [HomeController::class, 'portfolio']);
-Route::get('/show-portfolio', [HomeController::class, 'showPortfolio'])->name('show.portfolio');
-Route::get('/service', [HomeController::class, 'service']);
-Route::get('/contact', [HomeController::class, 'contact']);
-Route::get('/partners', [HomeController::class, 'partners']);
-
-Route::post('contact-us', [ContactController::class, 'store'])->name('contact.store');
-
-// portfolio milling controller
-Route::name('service.')->group(function () {
-    Route::get('service-home', [ServiceController::class, 'home'])->name('home');
+Route::get('/sitemap.xml', [PageController::class, 'sitemap']);
+Route::get('/slots', [OrderController::class, 'slots']);
+Route::post('/order', [OrderController::class, 'store'])->middleware('throttle:6,1');
+Route::post('/login', [AccountController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/register', [AccountController::class, 'register'])->middleware('throttle:5,1');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1');
+Route::post('/logout', [AccountController::class, 'logout']);
+Route::get('/account/repeat/{order}', [AccountController::class, 'repeat']);
+Route::get('/status/{token}', [OrderController::class, 'status']);
+Route::middleware(AdminAuth::class)->prefix('admin')->controller(AdminController::class)->group(function () {
+  Route::get('/', 'index');
+  Route::post('/orders/{order}', 'update');
+  Route::get('/prices', 'prices');
+  Route::post('/prices', 'savePrices');
+  Route::get('/stats', 'stats');
+  Route::get('/messages', 'messages');
+  Route::get('/workers', 'workers');
+  Route::post('/workers', 'addWorker');
+  Route::post('/workers/{worker}/toggle', 'toggleWorker');
 });
 
-
-
-Route::middleware('admin::auth')->prefix('admin')->group(function () {
-    Route::get('index', [AdminController::class, 'index']);
-    Route::get('contact', [AdminController::class, 'contact'])->name('admin.contact');
-});
-
-
-//login change controllers
-Route::get('admin/cleanzy', [LoginController::class, 'showLoginForm']);
-Route::post('admin/index', [LoginController::class, 'login'])->name('login');
-
-Auth::routes();
+// Armenian lives at "/", Russian at "/ru", English at "/en" (separate URLs so Google indexes each language).
+foreach (config('site.locales') as $loc => $prefix) {
+  Route::prefix($prefix)->middleware(TrackVisit::class)->group(function () use ($loc) {
+    Route::get('/', [PageController::class, 'home'])->defaults('loc', $loc);
+    Route::get('/services/{slug}', [PageController::class, 'service'])->defaults('loc', $loc);
+    Route::get('/order', [PageController::class, 'order'])->defaults('loc', $loc);
+    Route::get('/about', [PageController::class, 'about'])->defaults('loc', $loc);
+    Route::get('/contact', [PageController::class, 'contact'])->defaults('loc', $loc);
+    Route::get('/login', [AccountController::class, 'loginForm'])->defaults('loc', $loc);
+    Route::get('/register', [AccountController::class, 'registerForm'])->defaults('loc', $loc);
+    Route::get('/account', [AccountController::class, 'index'])->defaults('loc', $loc);
+  });
+}
