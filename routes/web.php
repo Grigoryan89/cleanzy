@@ -17,6 +17,12 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 Route::post('/logout', [AccountController::class, 'logout']);
 Route::get('/account/repeat/{order}', [AccountController::class, 'repeat']);
 Route::get('/status/{token}', [OrderController::class, 'status']);
+
+// Login route-ներ (առանց auth middleware-ի)
+Route::get('/admin/login', [\App\Http\Controllers\AdminLoginController::class, 'loginForm']);
+Route::post('/admin/login', [\App\Http\Controllers\AdminLoginController::class, 'login'])->middleware('throttle:6,1');
+Route::post('/admin/logout', [\App\Http\Controllers\AdminLoginController::class, 'logout']);
+
 Route::middleware(AdminAuth::class)->prefix('admin')->controller(AdminController::class)->group(function () {
   Route::get('/', 'index');
   Route::post('/orders/{order}', 'update');
