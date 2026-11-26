@@ -1,0 +1,73 @@
+<?php
+// Texts are drafts: please read them and edit freely. Prices shown here are text only; the calculator uses config/cleanzy.php.
+return [
+  'locales' => ['hy' => '', 'ru' => 'ru', 'en' => 'en'],
+  // Fill these in .env (CLEANZY_FACEBOOK=https://...) or paste the links here; empty ones are hidden.
+  'social' => ['Facebook' => env('CLEANZY_FACEBOOK'), 'Instagram' => env('CLEANZY_INSTAGRAM'), 'TikTok' => env('CLEANZY_TIKTOK')],
+  'phone' => '+374 33 34 00 32', 'email' => 'cleanzyteam@gmail.com',
+  'ui' => [
+    'menu' => ['hy' => ['Գլխավոր', 'Մեր մասին', 'Ծառայություններ', 'Կապ'], 'ru' => ['Главная', 'О нас', 'Услуги', 'Контакты'], 'en' => ['Home', 'About', 'Services', 'Contact']],
+    'about_title' => ['hy' => 'Մեր մասին', 'ru' => 'О нас', 'en' => 'About us'],
+    'about_text' => ['hy' => 'Cleanzy-ն Երևանում մատուցում է տների և բնակարանների սեզոնային և հետշինարարական մաքրում, ինչպես նաև բազմոցների ու ներքնակների քիմմաքրում։ Մենք աշխատում ենք ճշգրիտ, արագ և մեծ ուշադրությամբ յուրաքանչյուր մանրուքի նկատմամբ։', 'ru' => 'Cleanzy в Ереване предлагает сезонную уборку квартир и домов, уборку после ремонта, а также химчистку диванов и матрасов. Мы работаем точно, быстро и внимательно к каждой мелочи.', 'en' => 'Cleanzy offers seasonal and post-renovation cleaning of homes and apartments in Yerevan, as well as sofa and mattress dry cleaning. We work precisely, quickly and with attention to every detail.'],
+    'why_title' => ['hy' => 'Ինչո՞ւ Cleanzy', 'ru' => 'Почему Cleanzy', 'en' => 'Why Cleanzy'],
+    'why' => [
+      'hy' => [['Փորձառու թիմ', 'Վստահելի և ուսուցանված մասնագետներ։'], ['Պրոֆեսիոնալ սարքավորումներ', 'Արդյունավետ մաքրում ժամանակակից սարքավորումներով և միջոցներով։'], ['Ճշգրիտ գին', 'Գինը գիտեք նախապես՝ առանց անակնկալների։']],
+      'ru' => [['Опытная команда', 'Надёжные и обученные специалисты.'], ['Профессиональное оборудование', 'Эффективная уборка современным оборудованием и средствами.'], ['Точная цена', 'Вы знаете цену заранее, без сюрпризов.']],
+      'en' => [['Experienced team', 'Reliable, trained specialists.'], ['Professional equipment', 'Effective cleaning with modern equipment and products.'], ['Clear price', 'You know the price in advance, no surprises.']],
+    ],
+    'services_title' => ['hy' => 'Մեր ծառայությունները', 'ru' => 'Наши услуги', 'en' => 'Our services'],
+    'contact_title' => ['hy' => 'Կապ մեզ հետ', 'ru' => 'Свяжитесь с нами', 'en' => 'Contact us'],
+    'c_msg' => ['hy' => 'Հաղորդագրություն', 'ru' => 'Сообщение', 'en' => 'Message'],
+    'c_email' => ['hy' => 'Էլ. փոստ (ոչ պարտադիր)', 'ru' => 'Эл. почта (необязательно)', 'en' => 'Email (optional)'],
+    'c_send' => ['hy' => 'Ուղարկել', 'ru' => 'Отправить', 'en' => 'Send'],
+    'c_thanks' => ['hy' => 'Շնորհակալություն։ Մենք շուտով կկապվենք ձեզ հետ։', 'ru' => 'Спасибо! Мы скоро свяжемся с вами.', 'en' => 'Thank you! We will contact you soon.'],
+    'hours' => ['hy' => 'Աշխատանքային ժամեր՝ 10:00–18:00', 'ru' => 'Часы работы: 10:00–18:00', 'en' => 'Working hours: 10:00–18:00'],
+    'rights' => ['hy' => 'Բոլոր իրավունքները պաշտպանված են։', 'ru' => 'Все права защищены.', 'en' => 'All rights reserved.'],
+    'title' => ['hy' => 'Cleanzy | Մաքրման ծառայություն Երևանում', 'ru' => 'Cleanzy | Клининг в Ереване', 'en' => 'Cleanzy | Cleaning service in Yerevan'],
+    'desc'  => ['hy' => 'Սեզոնային և հետշինարարական մաքրում, բազմոցների ու ներքնակների քիմմաքրում Երևանում։', 'ru' => 'Сезонная уборка, уборка после ремонта, химчистка диванов и матрасов в Ереване.', 'en' => 'Seasonal and post-renovation cleaning, sofa and mattress dry cleaning in Yerevan.'],
+    'h1'    => ['hy' => 'Մաքրման ծառայություն Երևանում', 'ru' => 'Клининг в Ереване', 'en' => 'Cleaning service in Yerevan'],
+    'lead'  => ['hy' => 'Հաշվեք մոտավոր գինը, ընտրեք օրն ու ժամը։ Վերջնական գինը հաստատում ենք զանգով։', 'ru' => 'Рассчитайте примерную цену, выберите день и время. Окончательную цену подтверждаем по звонку.', 'en' => 'Calculate an approximate price and pick a day and time. We confirm the final price by phone.'],
+    'cta' => ['hy' => 'Հաշվել գինը և պատվիրել', 'ru' => 'Рассчитать и заказать', 'en' => 'Calculate and book'],
+    'nav' => ['hy' => ['Գլխավոր', 'Ծառայություններ', 'Պատվիրել', 'Կապ'], 'ru' => ['Главная', 'Услуги', 'Заказать', 'Контакты'], 'en' => ['Home', 'Services', 'Book', 'Contact']],
+    'services' => ['hy' => 'Ծառայություններ', 'ru' => 'Услуги', 'en' => 'Services'],
+    'how' => ['hy' => 'Ինչպես է աշխատում', 'ru' => 'Как это работает', 'en' => 'How it works'],
+    'steps' => [
+      'hy' => ['Հաշվեք մոտավոր գինը և ընտրեք օրն ու ժամը։', 'Մենք զանգում ենք և հաստատում վերջնական գինը։', 'Թիմը գալիս է նշված ժամին։'],
+      'ru' => ['Рассчитайте примерную цену и выберите день и время.', 'Мы звоним и подтверждаем окончательную цену.', 'Команда приезжает в назначенное время.'],
+      'en' => ['Calculate an approximate price and pick a day and time.', 'We call you and confirm the final price.', 'Our team arrives at the chosen time.'],
+    ],
+    'faq' => [
+      'hy' => [['Կայքի գինը վերջնակա՞ն է։', 'Ոչ, այն մոտավոր է։ Վերջնական գինը հաստատում ենք զանգով՝ ըստ տարածքի և աղտոտվածության։'], ['Մաքրո՞ւմ եք պահարանների ներսը։', 'Սեզոնային մաքրումը ներառում է արտաքին մակերեսները։ Պահարանների, սառնարանի և ջեռոցի ներսը կարելի է պատվիրել լրացուցիչ։']],
+      'ru' => [['Цена на сайте окончательная?', 'Нет, она примерная. Окончательную цену подтверждаем по звонку, исходя из площади и загрязнения.'], ['Вы моете шкафы внутри?', 'Сезонная уборка включает внешние поверхности. Внутреннюю часть шкафов, холодильника и духовки можно заказать дополнительно.']],
+      'en' => [['Is the price on the site final?', 'No, it is approximate. We confirm the final price by phone based on the area and how dirty it is.'], ['Do you clean inside cabinets?', 'Seasonal cleaning covers outer surfaces. The insides of cabinets, fridge and oven can be added as an extra.']],
+    ],
+    'price' => ['hy' => 'Գին', 'ru' => 'Цена', 'en' => 'Price'], 'in' => ['hy' => 'Ներառված է', 'ru' => 'Входит', 'en' => 'Included'], 'out' => ['hy' => 'Ներառված չէ', 'ru' => 'Не входит', 'en' => 'Not included'],
+    'addr' => ['hy' => 'Երևան', 'ru' => 'Ереван', 'en' => 'Yerevan'],
+  ],
+  'services' => [
+    'seasonal' => [
+      'name' => ['hy' => 'Սեզոնային մաքրում', 'ru' => 'Сезонная уборка', 'en' => 'Seasonal cleaning'],
+      'from' => ['hy' => 'սկսած {seasonal_rate} Դ/մ²', 'ru' => 'от {seasonal_rate} Դ/м²', 'en' => 'from {seasonal_rate} AMD/m²'],
+      'lead' => ['hy' => 'Ամբողջ տան արտաքին մակերեսների մանրակրկիտ մաքրում՝ պատուհաններից մինչև պլինթուսներ։', 'ru' => 'Тщательная уборка всех внешних поверхностей в доме: от окон до плинтусов.', 'en' => 'Thorough cleaning of all outer surfaces in the home, from windows to baseboards.'],
+      'price' => ['hy' => 'Սկսած {seasonal_rate} Դ/մ²։ Նվազագույնը՝ {seasonal_min1} Դ (1 աշխատակից), {seasonal_min2} Դ (2 աշխատակից)։ Լրացուցիչ ժամ՝ {extra_hour} Դ յուրաքանչյուր աշխատակցի համար։', 'ru' => 'От {seasonal_rate} Դ/м². Минимум: {seasonal_min1} Դ (1 сотрудник), {seasonal_min2} Դ (2 сотрудника). Доп. час: {extra_hour} Դ за сотрудника.', 'en' => 'From {seasonal_rate} AMD/m². Minimum: {seasonal_min1} AMD (1 worker), {seasonal_min2} AMD (2 workers). Extra hour: {extra_hour} AMD per worker.'],
+      'in' => ['hy' => ['Պատուհաններ, շրջանակներ, պատուհանագոգեր', 'Դռներ', 'Հատակ և պլինթուսներ', 'Կահույքի, պահարանների և տեխնիկայի արտաքին մակերեսներ', 'Խոհանոցի մակերեսներ և լվացարան', 'Սանհանգույց՝ սանտեխնիկա, հայելիներ, սալիկներ'], 'ru' => ['Окна, рамы, подоконники', 'Двери', 'Полы и плинтусы', 'Внешние поверхности мебели, шкафов и техники', 'Кухонные поверхности и мойка', 'Санузел: сантехника, зеркала, плитка'], 'en' => ['Windows, frames, sills', 'Doors', 'Floors and baseboards', 'Outer surfaces of furniture, cabinets and appliances', 'Kitchen surfaces and sink', 'Bathroom: fixtures, mirrors, tiles']],
+      'out' => ['hy' => ['Պահարանների, դարակների, սառնարանի և ջեռոցի ներսը (կարելի է պատվիրել լրացուցիչ)'], 'ru' => ['Внутренняя часть шкафов, ящиков, холодильника и духовки (можно заказать дополнительно)'], 'en' => ['Inside of cabinets, drawers, fridge and oven (available as an extra)']],
+    ],
+    'renovation' => [
+      'name' => ['hy' => 'Հետշինարարական մաքրում', 'ru' => 'Уборка после ремонта', 'en' => 'Post-renovation cleaning'],
+      'from' => ['hy' => 'սկսած {renovation_rate} Դ/մ²', 'ru' => 'от {renovation_rate} Դ/м²', 'en' => 'from {renovation_rate} AMD/m²'],
+      'lead' => ['hy' => 'Շինարարական փոշու և մնացորդների մաքրում վերանորոգումից հետո։', 'ru' => 'Удаление строительной пыли и остатков после ремонта.', 'en' => 'Removal of construction dust and residue after renovation.'],
+      'price' => ['hy' => 'Սկսած {renovation_rate} Դ/մ²։ Նվազագույնը՝ {renovation_min1} Դ (1 աշխատակից), {renovation_min2} Դ (2 աշխատակից)։', 'ru' => 'От {renovation_rate} Դ/м². Минимум: {renovation_min1} Դ (1 сотрудник), {renovation_min2} Դ (2 сотрудника).', 'en' => 'From {renovation_rate} AMD/m². Minimum: {renovation_min1} AMD (1 worker), {renovation_min2} AMD (2 workers).'],
+      'in' => ['hy' => ['Շինարարական փոշու մաքրում բոլոր մակերեսներից', 'Պատուհաններ և շրջանակներ', 'Հատակ և պլինթուսներ', 'Դռներ', 'Սանհանգույց և խոհանոց'], 'ru' => ['Удаление строительной пыли со всех поверхностей', 'Окна и рамы', 'Полы и плинтусы', 'Двери', 'Санузел и кухня'], 'en' => ['Construction dust removed from all surfaces', 'Windows and frames', 'Floors and baseboards', 'Doors', 'Bathroom and kitchen']],
+      'out' => ['hy' => [], 'ru' => [], 'en' => []],
+    ],
+    'dry-cleaning' => [
+      'name' => ['hy' => 'Բազմոցների և ներքնակների քիմմաքրում', 'ru' => 'Химчистка диванов и матрасов', 'en' => 'Sofa and mattress dry cleaning'],
+      'from' => ['hy' => 'սկսած {dry_mattress} Դ', 'ru' => 'от {dry_mattress} Դ', 'en' => 'from {dry_mattress} AMD'],
+      'lead' => ['hy' => 'Փափուկ կահույքի քիմմաքրում։ Վերջնական գինը հաստատում ենք ձեր ուղարկած նկարով։', 'ru' => 'Химчистка мягкой мебели. Окончательную цену подтверждаем по присланному фото.', 'en' => 'Dry cleaning of upholstered furniture. We confirm the final price from the photo you send.'],
+      'price' => ['hy' => 'Բազմոց + 2 բազկաթոռ՝ {dry_sofa} Դ, բարձերով՝ {dry_sofa_pillows} Դ։ Ներքնակ՝ սկսած {dry_mattress} Դ (երկու կողմի լվացում)։', 'ru' => 'Диван + 2 кресла: {dry_sofa} Դ, с подушками: {dry_sofa_pillows} Դ. Матрас: от {dry_mattress} Դ (мытьё с двух сторон).', 'en' => 'Sofa + 2 armchairs: {dry_sofa} AMD, with pillows: {dry_sofa_pillows} AMD. Mattress: from {dry_mattress} AMD (both sides).'],
+      'in' => ['hy' => ['Բազմոցներ և բազկաթոռներ', 'Ներքնակներ', 'Այլ իրեր՝ նկարով, գինը հաստատվում է առանձին'], 'ru' => ['Диваны и кресла', 'Матрасы', 'Другие предметы: по фото, цена согласуется отдельно'], 'en' => ['Sofas and armchairs', 'Mattresses', 'Other items: send a photo, price agreed separately']],
+      'out' => ['hy' => [], 'ru' => [], 'en' => []],
+    ],
+  ],
+];
