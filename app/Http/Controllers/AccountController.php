@@ -24,14 +24,21 @@ class AccountController extends Controller {
     return $this->page('account.index', $loc, 'account', ['orders' => Order::where('user_id', Auth::id())->latest()->get()]);
   }
 
-  public function login(Request $r) {
-    $d = $r->validate(['lang' => 'required|in:hy,ru,en', 'phone' => 'required|string|max:32', 'password' => 'required|string|max:100']);
-    if (!Auth::attempt(['phone' => Phone::norm($d['phone']), 'password' => $d['password']], true)) {
-      return back()->withInput($r->only('phone'))->withErrors(['login' => 'bad']);
+    public function login(Request $r) {
+        $d = $r->validate(['lang' => 'required|in:hy,ru,en', 'phone' => 'required|string|max:32', 'password' => 'required|string|max:100']);
+        if (!Phone::valid($d['phone'])) {
+            return back()->withInput($r->only('phone'))->withErrors(['login' => 'badphone']);
+        }
+        $phone = Phone::norm($d['phone']);
+        if (!User::where('phone', $phone)->exists()) {
+            return back()->withInput($r->only('phone'))->withErrors(['login' => 'nouser']);
+        }
+        if (!Auth::attempt(['phone' => $phone, 'password' => $d['password']], true)) {
+            return back()->withInput($r->only('phone'))->withErrors(['login' => 'badpass']);
+        }
+        $r->session()->regenerate();
+        return redirect($this->lu($d['lang'], 'account'));
     }
-    $r->session()->regenerate();
-    return redirect($this->lu($d['lang'], 'account'));
-  }
 
   public function register(Request $r) {
     $d = $r->validate([

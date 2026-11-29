@@ -14,7 +14,7 @@
   {{ $o->name }} · <a href="tel:{{ $o->phone }}">{{ $o->phone }}</a> · {{ $o->address }}<br>
   @if($o->notes)<i>{{ $o->notes }}</i><br>@endif
   @foreach($o->media ?? [] as $m)<a href="{{ asset('storage/' . $m) }}" target="_blank" rel="noopener">📎{{ $loop->iteration }}</a> @endforeach
-  <div>Մոտավոր՝ {{ $o->estimate_from ? 'սկսած ' : '' }}{{ number_format($o->estimate, 0, '', ' ') }} Դ</div>
+  <div>Մոտավոր՝ @if($o->estimate > 0){{ $o->estimate_from ? 'սկսած ' : '' }}{{ number_format($o->estimate, 0, '', ' ') }} Դ @else<i>գինը չհաշվվեց՝ ճշտիր նկարով կամ զանգով</i>@endif</div>
   <form method="POST" action="{{ url('/admin/orders/' . $o->id) }}" style="margin:8px 0">@csrf
     <div class="row">
       <input type="number" name="final_price" value="{{ $o->final_price }}" placeholder="Վերջնական գին" min="0">
@@ -34,7 +34,7 @@
 {{ $orders->links() }}
 <script>
 document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
-  try { await navigator.clipboard.writeText(b.dataset.text); const t = b.textContent; b.textContent = '✓'; setTimeout(() => b.textContent = t, 1200); }
+  try { await navigator.clipboard.writeText(b.dataset.text); const t = b.textContent; b.textContent = '✓ Պատճենված է'; setTimeout(() => b.textContent = t, 1400); }
   catch (e) { prompt('Պատճենեք՝', b.dataset.text); }
 });
 </script>

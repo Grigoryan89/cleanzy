@@ -2,6 +2,8 @@
 // Labels of the booking page: [hy, ru, en]
 $l = fn ($hy, $ru, $en) => ['hy' => $hy, 'ru' => $ru, 'en' => $en];
 return [
+  'no_user' => $l('Այս համարով հաշիվ չկա։ Դուք գրանցված չեք։', 'Аккаунта с этим номером нет. Вы не зарегистрированы.', 'There is no account with this number. You are not registered.'),
+  'bad_pass' => $l('Սխալ գաղտնաբառ։', 'Неверный пароль.', 'Wrong password.'),
   'title' => $l('Գնահաշվիչ և պատվեր', 'Калькулятор и заказ', 'Calculator & booking'),
   'service' => $l('Ծառայություն', 'Услуга', 'Service'),
   'whole' => $l('Ամբողջ տուն', 'Весь дом', 'Whole home'),

@@ -48,3 +48,4 @@ foreach (config('site.locales') as $loc => $prefix) {
     Route::get('/account', [AccountController::class, 'index'])->defaults('loc', $loc);
   });
 }
+require __DIR__ . '/admin_extra.php';

@@ -3,7 +3,7 @@
 @php $t = fn ($k) => config("order_ui.$k.$loc"); @endphp
 <div class="wrap" style="max-width:460px">
   <h1>{{ $t('register') }}</h1>
-  @if($errors->has('phone'))<p class="err" role="alert">{{ $errors->firstphp('phone') === 'used' ? $t('phone_used') : $t('bad_phone') }}</p>@endif
+  @if($errors->has('phone'))<p class="err" role="alert">{{ $errors->first('phone') === 'used' ? $t('phone_used') : $t('bad_phone') }}</p>@endif
   @if($errors->has('password'))<p class="err" role="alert">{{ $t('pw_rule') }}</p>@endif
   <form method="POST" action="{{ url('/register') }}" class="box">@csrf<input type="hidden" name="lang" value="{{ $loc }}">
     <p><label>{{ $t('name') }}<br><input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required></label></p>
