@@ -8,6 +8,7 @@
     <p>{{ $t('status') }}: <b>{{ $t('st_' . $o->status) }}</b></p>
     <p>{{ $t('est') }}: @if($o->estimate > 0){{ $o->estimate_from ? $t('from') . ' ' : '' }}{{ number_format($o->estimate, 0, '', ' ') }} Դ @else{{ $tbd }}@endif</p>
     @if($o->final_price !== null)<p>{{ $t('final_price') }}: <b>{{ number_format($o->final_price, 0, '', ' ') }} Դ</b></p>@else<p>{{ $t('final_note') }}</p>@endif
+    @include('partials.order_actions')
   </div>
   <p><a href="{{ $u($loc) }}">{{ $t('back') }}</a></p>
 </div>

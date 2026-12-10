@@ -5,6 +5,7 @@ use App\Models\GalleryItem;
 use App\Models\Review;
 use App\Models\Worker;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PageController extends Controller {
   public static function ctx(string $loc, string $path, string $title, string $desc): array {
@@ -25,6 +26,12 @@ class PageController extends Controller {
   }
 
   public function order(string $loc) {
+    $reg = url(trim(config('site.locales')[$loc] . '/register', '/'));
+    if (!Auth::check()) {   // an account is required to order, so the customer can rate the work afterwards
+      session(['after' => url(trim(config('site.locales')[$loc] . '/order', '/'))]);
+      return redirect($reg)->with('need', true);
+    }
+    if (Auth::user()->blocked) { Auth::logout(); return redirect($reg)->withErrors(['login' => 'blocked']); }
     $t = config('order_ui.title')[$loc];
     return view('order', self::ctx($loc, 'order', "$t | Cleanzy", $t));
   }

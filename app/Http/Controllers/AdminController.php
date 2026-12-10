@@ -8,12 +8,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class AdminController extends Controller {
-  public function index(Request $r) {
-    $q = Order::query()->orderBy('date')->orderBy('time');
-    if ($r->filled('date')) $q->whereDate('date', $r->query('date'));
-    if ($r->filled('worker')) $q->whereJsonContains('workers', (int) $r->query('worker'));
-    return view('admin.orders', ['orders' => $q->paginate(30)->withQueryString(), 'workers' => Worker::orderBy('name')->get()]);
-  }
+    public function index(Request $r) {
+        $q = Order::query()->orderByDesc('id');
+        if ($r->filled('date')) $q->whereDate('date', $r->query('date'));
+        if ($r->filled('worker')) $q->whereJsonContains('workers', (int) $r->query('worker'));
+        if ($r->filled('status')) $q->where('status', $r->query('status'));
+        return view('admin.orders', ['orders' => $q->paginate(30)->withQueryString(), 'workers' => Worker::orderBy('name')->get()]);
+    }
 
   public function update(Request $r, Order $order) {
     $d = $r->validate([

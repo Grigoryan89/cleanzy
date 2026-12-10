@@ -2,26 +2,29 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\OrderRating;
+use App\Models\Worker;
 use App\Rules\ArmenianPhone;
-use App\Support\Phone;
 use App\Services\Pricing;
+use App\Support\Capacity;
+use App\Support\Notify;
+use App\Support\Phone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class OrderController extends Controller {
-  private function taken(string $date): array {
-    $n = Pricing::all()['teams'];
-    return Order::whereDate('date', $date)->where('status', '!=', 'cancelled')->get()->countBy('time')
-      ->filter(fn ($c) => $c >= $n)->keys()->all();
-  }
+  private function taken(string $date): array { return Capacity::takenSlots($date); }
 
   public function slots(Request $r) { return response()->json($this->taken((string) $r->query('date'))); }
 
   public function store(Request $r) {
     if ($r->filled('website')) return back(); // honeypot: bots fill this hidden field
+    $loc = in_array($r->input('lang'), ['hy', 'ru', 'en'], true) ? $r->input('lang') : 'hy';
+    $reg = url(trim(config('site.locales')[$loc] . '/register', '/'));
+    if (!Auth::check()) return redirect($reg)->with('need', true);   // an account is required, so the customer can rate us later
+    if (Auth::user()->blocked) { Auth::logout(); return redirect($reg)->withErrors(['login' => 'blocked']); }
     $d = $r->validate([
       'lang' => 'required|in:hy,ru,en',
       'service' => 'required|in:seasonal,renovation,dry',
@@ -60,19 +63,18 @@ class OrderController extends Controller {
     $o = Order::create([
       'token' => Str::random(32), 'user_id' => Auth::id(), 'service' => $s, 'details' => $details, 'media' => $media,
       'date' => $d['date'], 'time' => $d['time'], 'name' => $d['name'], 'phone' => Phone::format(Phone::norm($d['phone'])),
-      'address' => $d['address'], 'notes' => $d['notes'] ?? null, 'estimate' => $est, 'estimate_from' => $from, 'lang' => $d['lang'],
+      'address' => $d['address'], 'notes' => $d['notes'] ?? null, 'estimate' => $est, 'estimate_from' => $from, 'lang' => $d['lang'], 'source' => 'site',
     ]);
-    try {
-      Mail::raw("Նոր պատվեր #{$o->id}: $s\n{$o->name} {$o->phone}\n{$o->address}\n{$d['date']} {$d['time']}\nԳին: " . ($from ? 'սկսած ' : '') . "$est Դ\n" . url('/admin'),
-        fn ($m) => $m->to(config('cleanzy.notify_email'))->subject("Cleanzy: պատվեր #{$o->id}"));
-    } catch (\Throwable $e) { report($e); }
+    Notify::admin("Cleanzy: նոր պատվեր #{$o->id}", "{$o->summary()}\n{$o->name} {$o->phone}\n{$o->address}\n{$d['date']} {$d['time']}\n" . url('/admin'));
     return redirect("/status/{$o->token}?l={$d['lang']}");
   }
 
   public function status(Request $r, string $token) {
     $o = Order::where('token', $token)->firstOrFail();
-    $loc = in_array($r->query('l'), ['hy', 'ru', 'en']) ? $r->query('l') : $o->lang;
+    $loc = in_array($r->query('l'), ['hy', 'ru', 'en'], true) ? $r->query('l') : $o->lang;
     $ui = config('order_ui');
-    return view('status', PageController::ctx($loc, 'order', $ui['title'][$loc], $ui['title'][$loc]) + ['o' => $o]);
+    return view('status', PageController::ctx($loc, 'order', $ui['title'][$loc], $ui['title'][$loc]) + [
+      'o' => $o, 'workers' => Worker::whereIn('id', $o->workers ?? [])->get(), 'rated' => OrderRating::where('order_id', $o->id)->exists(),
+    ]);
   }
 }
